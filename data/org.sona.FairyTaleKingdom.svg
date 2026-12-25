@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Sona Fairy Tale Kingdom icon. Copyright (C) 2026 Carol and Josh (jhdrummer3). AGPL-3.0-or-later. -->
+  <rect width="256" height="256" rx="48" fill="#c9b6f2"/>
+  <circle cx="200" cy="56" r="22" fill="#fff6c8"/>
+  <ellipse cx="128" cy="250" rx="170" ry="60" fill="#8fd18a"/>
+  <rect x="60" y="120" width="136" height="96" fill="#f3ecfb"/>
+  <rect x="48" y="84" width="40" height="132" fill="#f3ecfb"/>
+  <rect x="168" y="84" width="40" height="132" fill="#f3ecfb"/>
+  <rect x="108" y="64" width="40" height="152" fill="#f3ecfb"/>
+  <polygon points="42,86 94,86 68,30" fill="#9b5cc8"/>
+  <polygon points="162,86 214,86 188,30" fill="#9b5cc8"/>
+  <polygon points="102,66 154,66 128,8" fill="#9b5cc8"/>
+  <path d="M110 216 v-34 a18 18 0 0 1 36 0 v34 z" fill="#9b5cc8"/>
+  <polygon points="40,150 45,163 59,163 48,171 52,185 40,177 28,185 32,171 21,163 35,163" fill="#ffcc33"/>
+  <line x1="40" y1="168" x2="16" y2="232" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/>
+</svg>

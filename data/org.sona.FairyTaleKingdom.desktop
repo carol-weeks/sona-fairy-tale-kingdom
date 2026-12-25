@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Sona Fairy Tale Kingdom
+Comment=Seven fairy tale games with 150 levels each: matching, trivia, spelling, counting and more. For blind and sighted kids.
+Exec=sona-fairy-tale-kingdom
+Icon=org.sona.FairyTaleKingdom
+Terminal=false
+Categories=Game;KidsGame;Education;
+Keywords=fairy tale;kids;trivia;matching;spelling;accessible;game;
