@@ -51,6 +51,32 @@ if command -v nix-build >/dev/null && [ -z "${SONA_FTK_NO_NIX:-}" ]; then
   exit 0
 fi
 
+# Install what it needs from the system's own packages (Arch, Debian and Ubuntu,
+# Fedora), only when something is missing. It asks for your password only when
+# there is a terminal to type it in, so Daily Updater never waits.
+needs_packages() {
+  command -v gjs >/dev/null 2>&1     && gjs -c 'imports.gi.versions.Gtk = "3.0"; imports.gi.Gtk;' >/dev/null 2>&1     && gjs -c 'imports.gi.versions.Gst = "1.0"; imports.gi.Gst;' >/dev/null 2>&1     && command -v python3 >/dev/null 2>&1 && return 1
+  return 0
+}
+if needs_packages; then
+  family=$( [ -r /etc/os-release ] && . /etc/os-release; echo " ${ID:-} ${ID_LIKE:-} " )
+  case $family in
+    *" arch "*) pm="pacman -Sy --needed --noconfirm"; pkgs="gjs gtk3 gst-plugins-base gst-plugins-good python espeak-ng speech-dispatcher" ;;
+    *" debian "*|*" ubuntu "*) pm="apt-get install -y"; pkgs="gjs gir1.2-gtk-3.0 gir1.2-gstreamer-1.0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good python3 espeak-ng speech-dispatcher" ;;
+    *" fedora "*|*" rhel "*) pm="dnf install -y"; pkgs="gjs gtk3 gstreamer1-plugins-base gstreamer1-plugins-good python3 espeak-ng speech-dispatcher" ;;
+    *) pm="" ;;
+  esac
+  if [ -n "$pm" ]; then
+    say "Installing what it needs from your system's packages: $pkgs"
+    su=""
+    if [ "$(id -u)" != 0 ]; then
+      if { true </dev/tty; } 2>/dev/null; then say "This needs your password."; su=sudo; else su="sudo -n"; fi
+    fi
+    case $pm in apt-get*) $su apt-get update -qq || true ;; esac
+    # shellcheck disable=SC2086
+    $su $pm $pkgs || say "Could not install them by itself; the list below says what to install."
+  fi
+fi
 say "Checking what the game needs."
 command -v gjs >/dev/null || die "GJS is missing. On Debian or Ubuntu: sudo apt install gjs. On Fedora: sudo dnf install gjs. On Arch: sudo pacman -S gjs."
 missing=()
