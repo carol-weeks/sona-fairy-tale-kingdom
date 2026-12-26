@@ -6,3 +6,4 @@ windows/build/
 windows/cache/
 tests/__pycache__/
 linux/__pycache__/
+dist/
